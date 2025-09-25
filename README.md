@@ -1,36 +1,51 @@
-Data Analysis Using SQL
-Show all customer records
+## Sales Data Analysis with SQL and Power BI
 
-SELECT * FROM customers;
+### Data Analysis Using SQL
 
-Show total number of customers
+1. Show all customer records
 
-SELECT count(*) FROM customers;
+    `SELECT * FROM customers;`
 
-Show transactions for Chennai market (market code for chennai is Mark001
+2. Show total number of customers
 
-SELECT * FROM transactions where market_code='Mark001';
+    `SELECT count(*) FROM customers;`
 
-Show distrinct product codes that were sold in chennai
+3. Show transactions for Chennai market (market code for chennai is Mark001
 
-SELECT distinct product_code FROM transactions where market_code='Mark001';
+    `SELECT * FROM transactions where market_code='Mark001';`
 
-Show transactions where currency is US dollars
+4. Show distrinct product codes that were sold in chennai
 
-SELECT * from transactions where currency="USD"
+    `SELECT distinct product_code FROM transactions where market_code='Mark001';`
 
-Show transactions in 2020 join by date table
+5. Show transactions where currency is US dollars
 
-SELECT transactions.*, date.* FROM transactions INNER JOIN date ON transactions.order_date=date.date where date.year=2020;
+    `SELECT * from transactions where currency="USD"`
 
-Show total revenue in year 2020,
+6. Show transactions in 2020 join by date table
 
-SELECT SUM(transactions.sales_amount) FROM transactions INNER JOIN date ON transactions.order_date=date.date where date.year=2020 and transactions.currency="INR\r" or transactions.currency="USD\r";
+    `SELECT transactions.*, date.* FROM transactions INNER JOIN date ON transactions.order_date=date.date where date.year=2020;`
 
-Show total revenue in year 2020, January Month,
+7. Show total revenue in year 2020,
 
-SELECT SUM(transactions.sales_amount) FROM transactions INNER JOIN date ON transactions.order_date=date.date where date.year=2020 and and date.month_name="January" and (transactions.currency="INR\r" or transactions.currency="USD\r");
+    `SELECT SUM(transactions.sales_amount) FROM transactions INNER JOIN date ON transactions.order_date=date.date where date.year=2020 and transactions.currency="INR\r" or transactions.currency="USD\r";`
+	
+8. Show total revenue in year 2020, January Month,
 
-Show total revenue in year 2020 in Chennai
+    `SELECT SUM(transactions.sales_amount) FROM transactions INNER JOIN date ON transactions.order_date=date.date where date.year=2020 and and date.month_name="January" and (transactions.currency="INR\r" or transactions.currency="USD\r");`
 
-SELECT SUM(transactions.sales_amount) FROM transactions INNER JOIN date ON transactions.order_date=date.date where date.year=2020 and transactions.market_code="Mark001";
+9. Show total revenue in year 2020 in Chennai
+
+    `SELECT SUM(transactions.sales_amount) FROM transactions INNER JOIN date ON transactions.order_date=date.date where date.year=2020
+and transactions.market_code="Mark001";`
+
+
+Power BI Dashboard Preview
+============================
+
+![Page1](https://github.com/mageshwarannagarajan/Sales-Data-Analysis-SQL-Power-BI/blob/main/Sales-key-insight.png)
+![Page2](https://github.com/mageshwarannagarajan/Sales-Data-Analysis-SQL-Power-BI/blob/main/sales-performance-insight.png)
+![Page3](https://github.com/mageshwarannagarajan/Sales-Data-Analysis-SQL-Power-BI/blob/main/sales-profit-analysis.png)
+
+
+
